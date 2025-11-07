@@ -1,0 +1,113 @@
+<main *ngIf="country$ | async as country" class="country-details">
+  
+  <!-- Botão Voltar -->
+  <div class="back-button">
+    <app-button variant="primary" size="sm" (onClick)="back()">
+      Voltar para Lista
+    </app-button>
+  </div>
+
+  <!-- Header com Bandeira e Título -->
+  <header class="country-header">
+    <div class="flag-container">
+      <img
+        *ngIf="country?.flags?.svg; else noFlag"
+        [src]="country.flags.svg"
+        [alt]="'Bandeira do ' + country.name?.common"
+        class="country-flag"
+      />
+      <ng-template #noFlag>
+        <div class="no-flag">
+          <p><em>Bandeira não disponível</em></p>
+        </div>
+      </ng-template>
+    </div>
+    
+    <div class="country-title">
+      <h1>{{ country?.name?.common }}</h1>
+      <!-- <p class="country-official-name">{{ country?.name?.official }}</p> -->
+      <p class="country-region">
+        <span class="region">{{ country?.region }}</span>
+        <span *ngIf="country?.subregion" class="separator">•</span>
+        <span *ngIf="country?.subregion" class="subregion">{{ country?.subregion }}</span>
+      </p>
+    </div>
+  </header>
+
+  <!-- Grid de Informações Principais -->
+  <section class="info-grid">
+    <app-info-card
+      icon="🏛️"
+      title="Capital"
+      [value]="country?.capital?.[0]"
+      theme="primary">
+    </app-info-card>
+
+    <app-info-card
+      icon="👥"
+      title="População"
+      [value]="country?.population?.toString()"
+      theme="secondary">
+    </app-info-card>
+
+    <app-info-card
+      icon="🗺️"
+      title="Área"
+      [value]="country?.area ? (country.area | number) + ' km²' : ''">
+    </app-info-card>
+
+    <app-info-card
+      icon="🌍"
+      title="Continente"
+      [value]="country?.continents?.length ? country.continents?.join(', ') : ''">
+    </app-info-card>
+
+    <app-info-card
+      icon="💬"
+      title="Idiomas"
+      [value]="country?.languages ? (country.languages | languagesPipe) : ''">
+    </app-info-card>
+
+    <app-info-card
+      icon="💰"
+      title="Moeda"
+      [value]="country?.currencies ? (country.currencies | currenciesPipe) : ''">
+    </app-info-card>
+
+    <app-info-card
+      icon="⏰"
+      title="Fuso Horário"
+      [value]="country?.timezones?.length ? country.timezones?.join(', ') : ''">
+    </app-info-card>
+
+    <app-info-card
+      icon="📍"
+      title="Código"
+      [value]="country?.cca3"
+      theme="primary">
+    </app-info-card>
+  </section>
+   <section class="map-section" *ngIf="country?.maps?.googleMaps">
+  <div class="map-content">
+    <h2>🗺️ Localização</h2>
+    <app-button 
+      variant="primary" 
+      size="md"
+      (onClick)="openGoogleMaps(country.maps?.googleMaps)">
+      Ver no Google Maps
+    </app-button>
+    
+     
+  </div>
+</section>
+<section class="map-section" *ngIf="!country?.maps?.googleMaps">
+  <div class="map-content">
+    <h2>🗺️ Localização</h2>
+    <p class="no-map">Mapa não disponível</p>
+  </div>
+</section>
+
+  
+</main>
+ 
+ 
